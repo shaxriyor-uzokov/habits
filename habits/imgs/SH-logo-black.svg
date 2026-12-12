@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 313" role="img" aria-label="Black geometric monogram logo">
+  <g fill="#000000">
+    <!-- Upper quarter-ring forms -->
+    <path d="M55 157 A113 113 0 0 1 168 44 L168 100 A57 57 0 0 0 111 157 Z"/>
+    <path d="M168 157 A113 113 0 0 1 281 44 L281 100 A57 57 0 0 0 224 157 Z"/>
+    <!-- Lower mirrored quarter-ring forms -->
+    <path d="M55 271 A114 114 0 0 0 168 157 L111 157 A57 57 0 0 1 55 214 Z"/>
+    <path d="M168 271 A114 114 0 0 0 281 157 L224 157 A57 57 0 0 1 168 214 Z"/>
+  </g>
+</svg>

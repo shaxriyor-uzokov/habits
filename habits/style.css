@@ -1,0 +1,156 @@
+* {
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+.container {
+  display: flex;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+body {
+  margin: 2px;
+}
+
+.header-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: fit-content;
+  height: 680px;
+  padding: 20px;
+  background-color: #c9d0d6;
+  border-radius: 0px 0px 30px 0px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+
+  position: static;
+}
+
+.name-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app-logo {
+  display: flex;
+  width: 50px;
+  height: 50px;
+}
+
+.app-name {
+  display: flex;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* NAVBAR */
+.navbar-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  margin-top: 30px;
+}
+
+.navbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 18px;
+  text-decoration: none;
+  color: black;
+
+  padding: 5px 10px;
+  border-radius: 15px;
+  background: #fff;
+  border: none;
+  transition: 0.4s;
+}
+
+.nav-link:hover {
+  color: #001f2d;
+  background-color: #74c9f4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.nav-logo {
+  font-size: 24px;
+}
+
+.settings-button {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 18px;
+  color: #fff;
+
+  border: none;
+  padding: 6px 16px;
+  border-radius: 15px;
+  background-color: #000;
+}
+
+/* CONTENT */
+.section-box {
+  width: 100%;
+  flex: 1;
+  margin: 10px;
+}
+/* DASHBOARD SECTION */
+/* -------- hali bo'sh -------- */
+
+/* HABITS SECTION */
+.header-title {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 30px;
+  margin: 0;
+}
+
+.date-style {
+  color: #031716;
+  margin: 0;
+}
+
+.header-title_right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.seacher-button {
+  border: none;
+  border-radius: 15px;
+  padding: 8px 16px;
+  font-size: 16px;
+
+  background: linear-gradient(130deg, #6a11cb, #2575fc);
+  color: #fff;
+  transition: 0.3s;
+}
+
+.seacher-button:hover {
+  box-shadow: 0 0 15px rgba(101, 126, 255, 0.9);
+}
+
+.profile-image {
+  width: 50px;
+  height: 50px;
+  padding: 2px;
+  border: 1px solid #000;
+  border-radius: 50%;
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habits</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header-section">
+        <div class="name-box">
+          <img class="app-logo" src="./imgs/SH-logo-black.svg" alt="Logo SVG" />
+          <p class="app-name">HABITS</p>
+        </div>
+
+        <div class="navbar-box">
+          <div>
+            <nav class="navbar">
+              <a href="#" class="nav-link dashboard-button"
+                ><i class="ri-dashboard-fill nav-logo"></i>Dashboard</a
+              >
+
+              <a href="#" class="nav-link"
+                ><i class="ri-seedling-fill nav-logo"></i>Habits</a
+              >
+
+              <a href="#" class="nav-link"
+                ><i class="ri-checkbox-multiple-fill nav-logo"></i>Daily
+                Tasks</a
+              >
+
+              <a href="#" class="nav-link"
+                ><i class="ri-bar-chart-2-fill nav-logo"></i>Statistics</a
+              >
+            </nav>
+          </div>
+
+          <div>
+            <button class="settings-button">
+              <i class="ri-settings-3-fill nav-logo"></i>Settings
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="section-box">
+        <!-- DASHBOARD SECTION -->
+        <!-- hali bo'sh -->
+
+        <!-- HABITS SECTION -->
+        <section class="habist-section">
+          <div class="header-title">
+            <div>
+              <p class="title">Hi, Shaxriyor</p>
+              <p id="date"></p>
+            </div>
+
+            <div class="header-title_right">
+              <button class="seacher-button">
+                <i class="ri-search-2-line"></i>
+                Seacher
+              </button>
+              <img
+                id="profile-image"
+                class="profile-image"
+                src="./imgs/profile.png"
+                alt="Profile image"
+              />
+              <input type="file" id="file-input" accept="image/*" hidden />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
