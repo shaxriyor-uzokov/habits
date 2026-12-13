@@ -21,7 +21,7 @@ body {
   height: 680px;
   padding: 20px;
   background-color: #c9d0d6;
-  border-radius: 0px 0px 30px 0px;
+  border-radius: 0px 30px 30px 0px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 
   position: static;
@@ -78,7 +78,7 @@ body {
 
 .nav-link:hover {
   color: #001f2d;
-  background-color: #74c9f4;
+  background-color: #00aaff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
@@ -122,7 +122,7 @@ body {
 }
 
 .date-style {
-  color: #031716;
+  color: #565656;
   margin: 0;
 }
 
@@ -153,4 +153,110 @@ body {
   padding: 2px;
   border: 1px solid #000;
   border-radius: 50%;
+}
+
+/* HABITS CONTENT */
+.habits-content {
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+  border-top: 1px solid;
+}
+
+.habit-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.add-new_habit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background-color: #2575fc;
+  color: #fff;
+  font-size: 16px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  box-shadow: 0 0 6px rgba(78, 211, 255, 0.8);
+}
+
+.notification-button {
+  display: flex;
+  border: none;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 50%;
+  background-color: #2575fc;
+  box-shadow: 0 0 6px rgba(62, 203, 250, 0.8);
+  color: #fff;
+}
+
+/* HABITS CARDS */
+.all-habits {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.coding-card,
+.reading-card,
+.exericse-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+
+.coding-card {
+  border: 2px solid #7952d6;
+  border-radius: 34px;
+  background: #e1d9f8;
+}
+
+.reading-card {
+  border: 2px solid #249b58;
+  border-radius: 34px;
+  background: #d4fbe0;
+}
+
+.exericse-card {
+  border: 2px solid #e77b32;
+  border-radius: 34px;
+  background: #f9e1d0;
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.coding-card_logo,
+.reading-card_logo,
+.exericse-card_logo {
+  width: 140px;
+  height: 140px;
+}
+
+.card-name {
+  font-size: 34px;
+  margin: 0;
+}
+
+.card-description {
+  font-size: 18px;
+  color: #565656;
+}
+
+.card-right {
+  display: flex;
+}
+
+.active-day {
+  font-size: 20px;
 }
