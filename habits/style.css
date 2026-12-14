@@ -181,7 +181,7 @@ body {
   font-size: 16px;
   padding: 7px 14px;
   border-radius: 12px;
-  box-shadow: 0 0 6px rgba(78, 211, 255, 0.8);
+  box-shadow: 0 0 10px rgba(78, 211, 255, 0.8);
 }
 
 .notification-button {
@@ -191,7 +191,7 @@ body {
   padding: 10px;
   border-radius: 50%;
   background-color: #2575fc;
-  box-shadow: 0 0 6px rgba(62, 203, 250, 0.8);
+  box-shadow: 0 0 10px rgba(62, 203, 250, 0.8);
   color: #fff;
 }
 
