@@ -13,15 +13,15 @@ fileInput.addEventListener("change", function () {
     return;
   }
 
-  let render = new FileReader();
+  let reader = new FileReader();
 
-  render.onload = function () {
-    localStorage.setItem("profileImage", render.result);
+  reader.onload = function () {
+    localStorage.setItem("profileImage", reader.result);
 
-    aboutImg.src = render.result;
+    aboutImg.src = reader.result;
   };
 
-  render.readAsDataURL(fayl);
+  reader.readAsDataURL(fayl);
 });
 
 let sevedImage = localStorage.getItem("profileImage");
