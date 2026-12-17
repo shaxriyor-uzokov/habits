@@ -70,7 +70,8 @@ indicators.forEach((indicator) => {
     let percent = Math.round((count / 30) * 100);
     progressPercent.textContent = `${percent}%`;
 
-    progressCircle.style.background = `conic-gradient(${color} 0% ${percent}%, #e5e7eb ${percent}% 100%)`;
+    progressCircle.style.setProperty("--progress-color", color);
+    progressCircle.style.setProperty("--progress", `${percent}%`);
   }
 
   // INITIAL PROGRESS

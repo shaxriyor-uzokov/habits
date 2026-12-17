@@ -177,9 +177,62 @@
         </section>
 
         <!-- DAILY TASKS -->
-        <section>
+        <section class="daily-tasks-section">
+          <div class="tasks-header">
+            <div class="tasks-header-left">
+              <img
+                class="tasks-header-icon"
+                src="./imgs/tasks-icon.png"
+                alt="Daily Tasks Icon"
+              />
+              <div>
+                <p class="tasks-section-title">Daily Tasks</p>
+                <p class="tasks-section-subtitle">
+                  Plan your day. Get things done.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <button class="day-button">
+                <i class="ri-checkbox-blank-circle-fill"></i>
+                <p class="day-button-name">Today</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="tasks-progress-bar">
+            <div class="completed">
+              <div class="completed-card">
+                <i class="ri-check-line card-icon"></i>
+                <p class="task-card-name">Completed</p>
+              </div>
+
+              <div>
+                <span id="completed-nums" class="completed-nums">0/5</span>
+              </div>
+            </div>
+
+            <div class="progress">
+              <div class="progress-card">
+                <i class="ri-bar-chart-fill card-icon"></i>
+                <p class="task-card-name">Progress</p>
+              </div>
+
+              <div>
+                <span class="progress-indicator">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="progress-line"></div>
+
           <div>
-            <!-- <button></button> -->
+            <input type="text" id="new-task" placeholder="Add a New Tasks" />
+            <button>
+              <i class="ri-add-line"></i>
+              <p>Add</p>
+            </button>
           </div>
         </section>
       </div>

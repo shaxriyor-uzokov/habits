@@ -220,7 +220,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 30px;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
 .coding-card,
@@ -230,6 +230,15 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
+  margin-top: 10px;
+  transition: 0.3s ease;
+}
+
+.coding-card:hover,
+.reading-card:hover,
+.exericse-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
 }
 
 .coding-card {
@@ -241,7 +250,7 @@ body {
 .reading-card {
   border: 2px solid #249b58;
   border-radius: 34px;
-  background: #d4fbe0;
+  background: #d0fdde;
 }
 
 .exericse-card {
@@ -290,7 +299,7 @@ body {
   height: 20px;
   border-radius: 4px;
   background: #848484;
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
 .coding-card .day-box.active {
@@ -310,15 +319,28 @@ body {
 
 .day-box.active {
   background: #7952d6;
+  transform: scale(1.08);
 }
 
 .progress-circle {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: conic-gradient(#249b58 0% 0%, #e5e7eb 0% 100%);
+
+  background: conic-gradient(
+    var(--progress-color) 0% var(--progress),
+    #e5e7eb var(--progress) 100%
+  );
+
   margin-right: 20px;
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  transition: --progress 0.9s ease;
+}
+
+@property --progress {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
 }
 
 .progress-circle {
@@ -348,4 +370,100 @@ body {
 .day-num {
   font-size: 11px;
   color: #777;
+}
+
+/* DAILY TASKS */
+.daily-tasks-section {
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
+}
+
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tasks-header-left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tasks-header-icon {
+  width: 100px;
+  height: 100px;
+}
+
+.tasks-section-title {
+  font-size: 36px;
+  font-weight: 600;
+  margin: 10px 0 10px 0;
+}
+
+.tasks-section-subtitle {
+  font-size: 24px;
+  margin: 10px 0 10px 0;
+}
+
+.day-button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: none;
+  background: #bcfac5b6;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  border-radius: 20px;
+  padding: 8px 16px;
+  color: #04a048;
+}
+
+.day-button-name {
+  font-size: 20px;
+  margin: 0;
+}
+
+.tasks-progress-bar {
+  display: flex;
+  gap: 10px;
+}
+
+.completed,
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  border: 1px solid #909090;
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #dedede;
+}
+
+.card-icon {
+  font-size: 34px;
+  background: #9dd9f7d9;
+  color: #005eff;
+  padding: 10px;
+  border-radius: 18px;
+}
+
+.task-card-name {
+  font-size: 26px;
+  color: #565656;
+  margin: 0;
+}
+
+.completed-nums,
+.progress-indicator {
+  font-size: 24px;
+}
+
+.completed-card,
+.progress-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
