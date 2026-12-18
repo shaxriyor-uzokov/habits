@@ -179,60 +179,92 @@
         <!-- DAILY TASKS -->
         <section class="daily-tasks-section">
           <div class="tasks-header">
-            <div class="tasks-header-left">
-              <img
-                class="tasks-header-icon"
-                src="./imgs/tasks-icon.png"
-                alt="Daily Tasks Icon"
-              />
+            <div class="tasks-header-right">
               <div>
-                <p class="tasks-section-title">Daily Tasks</p>
-                <p class="tasks-section-subtitle">
-                  Plan your day. Get things done.
-                </p>
+                <img
+                  class="daily-tasks-icon"
+                  src="./imgs/daily-tasks.svg"
+                  alt="Daily Tasks Icon"
+                />
+              </div>
+
+              <div class="section-info">
+                <p class="section-name">Daily Tasks</p>
+                <p class="section-title">Your tasks for today</p>
               </div>
             </div>
 
             <div>
               <button class="day-button">
                 <i class="ri-checkbox-blank-circle-fill"></i>
-                <p class="day-button-name">Today</p>
+                <p class="button-name">Today</p>
               </button>
             </div>
           </div>
 
-          <div class="tasks-progress-bar">
-            <div class="completed">
-              <div class="completed-card">
-                <i class="ri-check-line card-icon"></i>
-                <p class="task-card-name">Completed</p>
+          <div class="task-indicators">
+            <div class="progress-card">
+              <div class="progress-info">
+                <i class="ri-donut-chart-line progress-card-icon"></i>
+
+                <div>
+                  <p class="progress-card-title">Today's Figure</p>
+                  <p class="task-numbers">0/0</p>
+                </div>
               </div>
 
-              <div>
-                <span id="completed-nums" class="completed-nums">0/5</span>
+              <div class="tasks-progress-circle">
+                <div class="small-circle">
+                  <p class="percentage-figure">0%</p>
+                </div>
               </div>
             </div>
 
-            <div class="progress">
-              <div class="progress-card">
-                <i class="ri-bar-chart-fill card-icon"></i>
-                <p class="task-card-name">Progress</p>
-              </div>
-
-              <div>
-                <span class="progress-indicator">0%</span>
+            <div class="weekly-chart">
+              <div class="chart-info">
+                <i class="ri-bar-chart-fill line-chart-icon"></i>
+                <div>
+                  <p class="chart-grafic-title">Weekly Activity</p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div id="progress-line"></div>
-
-          <div>
-            <input type="text" id="new-task" placeholder="Add a New Tasks" />
-            <button>
-              <i class="ri-add-line"></i>
-              <p>Add</p>
+          <div class="add-task-box">
+            <input
+              type="text"
+              id="add-new-task"
+              class="add-new-task"
+              placeholder="Add a New Task"
+            />
+            <button class="add-task-button">
+              <i class="ri-add-fill"></i>
+              Add
             </button>
+          </div>
+
+          <div class="task-card">
+            <div class="tasks-box">
+              <div class="tasks-info">
+                <i class="ri-calendar-todo-fill all-tasks-icon"></i>
+                <p class="tasks-section-title">Today's Tasks</p>
+              </div>
+
+              <div>
+                <button class="day-tasks-button">
+                  Today
+                  <i class="ri-arrow-down-s-line button-icon"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="all-tasks">
+              <div class="task-buttons">
+                <button class="task-box-button">All</button>
+                <button class="task-box-button">Completed</button>
+                <button class="task-box-button">Unfulfilled</button>
+              </div>
+            </div>
           </div>
         </section>
       </div>
