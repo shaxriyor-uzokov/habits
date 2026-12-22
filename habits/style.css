@@ -614,6 +614,32 @@ body {
   border-radius: 14px;
 }
 
+.day-selector {
+  position: relative;
+}
+
+.date-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+
+  display: none;
+  flex-direction: column;
+
+  background: #fff;
+  border: 1px solid #e7e9f0;
+  border-radius: 12px;
+  padding: 8px;
+  min-width: 150px;
+  box-shadow: 0 8px 24px #20243a12;
+
+  z-index: 10;
+}
+
+.date-dropdown.show {
+  display: flex;
+}
+
 .all-tasks {
   box-shadow: inset 0 10px 10px -10px rgba(63, 178, 255, 0.9);
   border-top: 5px solid #2575fc;
@@ -745,5 +771,59 @@ body {
 .delete-btn {
   background: #f9785b;
   box-shadow: 0 0 8px rgba(242, 86, 86, 0.8);
+  color: #ffffff;
+}
+
+.task-status {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status-completed {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.status-unfulfilled {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* DATE DROPDOWN GLASS */
+
+.date-dropdown {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+
+  padding: 10px;
+  gap: 4px;
+
+  box-shadow: 0 8px 30px rgba(30, 35, 60, 0.11);
+
+  z-index: 100;
+}
+
+.date-dropdown button {
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+
+  padding: 9px 12px;
+
+  font-size: 16px;
+  color: #20243a;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.date-dropdown button:hover {
+  background: rgba(101, 70, 232, 0.8);
   color: #ffffff;
 }

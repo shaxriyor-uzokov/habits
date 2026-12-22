@@ -4,6 +4,28 @@ let addButton = document.querySelector("#add-task-button");
 
 let tasks = JSON.parse(localStorage.getItem("dailyTasks")) || [];
 
+let sevenDaysAgo = new Date();
+sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+
+let limitDate = `${sevenDaysAgo.getFullYear()}-${String(
+  sevenDaysAgo.getMonth() + 1,
+).padStart(2, "0")}-${String(sevenDaysAgo.getDate()).padStart(2, "0")}`;
+
+tasks = tasks.filter(function (task) {
+  return task.date >= limitDate;
+});
+
+localStorage.setItem("dailyTasks", JSON.stringify(tasks));
+
+let newDayDate = new Date();
+let dayDate = newDayDate.getDate();
+let month = newDayDate.getMonth() + 1;
+let year = newDayDate.getFullYear();
+
+let today = `${year}-${String(month).padStart(2, "0")}-${String(dayDate).padStart(2, "0")}`;
+
+let selectedDate = today;
+
 addButton.addEventListener("click", function () {
   let taskText = newTask.value.trim();
 
@@ -13,6 +35,7 @@ addButton.addEventListener("click", function () {
     id: Date.now(),
     title: taskText,
     completed: false,
+    date: today,
   };
 
   tasks.push(task);
@@ -41,10 +64,14 @@ function render() {
   progressCircle.style.setProperty("--progress", `${percentage}%`);
 
   let filteredTasks = tasks.filter(function (task) {
+    if (task.date !== selectedDate) return false;
+
     if (currentFilter === "all") return true;
     if (currentFilter === "completed") return task.completed;
     if (currentFilter === "unfulfilled") return !task.completed;
   });
+
+  let isPastDay = selectedDate !== today;
 
   filteredTasks.forEach(function (task, index) {
     let taskBox = document.createElement("div");
@@ -81,9 +108,26 @@ function render() {
     nameBox.append(taskName);
 
     taskBox.append(taskButtons);
-    taskButtons.append(completedBtn);
-    taskButtons.append(editBtn);
-    taskButtons.append(deleteBtn);
+
+    if (isPastDay) {
+      let taskStatus = document.createElement("span");
+
+      taskStatus.classList.add("task-status");
+
+      if (task.completed) {
+        taskStatus.textContent = "Done";
+        taskStatus.classList.add("status-completed");
+      } else {
+        taskStatus.textContent = "Not Completed";
+        taskStatus.classList.add("status-unfulfilled");
+      }
+
+      taskButtons.append(taskStatus);
+    } else {
+      taskButtons.append(completedBtn);
+      taskButtons.append(editBtn);
+      taskButtons.append(deleteBtn);
+    }
 
     if (task.completed) {
       point.classList.toggle("point-green");
@@ -166,5 +210,44 @@ filterButtons.forEach(function (button) {
 let taskNumbers = document.querySelector(".task-numbers");
 let percentageFigure = document.querySelector(".percentage-figure");
 let progressCircle = document.querySelector(".tasks-progress-circle");
+
+let dayButton = document.querySelector(".day-tasks-button");
+let dateDropdown = document.querySelector(".date-dropdown");
+let selectedDateText = document.querySelector(".selected-date-text");
+
+dayButton.addEventListener("click", function () {
+  dateDropdown.classList.toggle("show");
+  dateDropdown.innerHTML = "";
+
+  for (let i = 0; i < 7; i++) {
+    let date = new Date();
+
+    date.setDate(date.getDate() - i);
+
+    let dateButton = document.createElement("button");
+
+    dateButton.textContent = date.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+    });
+
+    dateDropdown.append(dateButton);
+
+    dateButton.addEventListener("click", function () {
+      selectedDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+      selectedDateText.textContent =
+        selectedDate === today
+          ? "Today"
+          : date.toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "short",
+            });
+      render();
+
+      dateDropdown.classList.remove("show");
+    });
+  }
+});
 
 render();
