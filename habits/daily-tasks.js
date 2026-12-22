@@ -2,7 +2,7 @@ let vazifalarBox = document.querySelector("#vazifalar");
 let newTask = document.querySelector("#add-new-task");
 let addButton = document.querySelector("#add-task-button");
 
-let tasks = [];
+let tasks = JSON.parse(localStorage.getItem("dailyTasks")) || [];
 
 addButton.addEventListener("click", function () {
   let taskText = newTask.value.trim();
@@ -17,6 +17,8 @@ addButton.addEventListener("click", function () {
 
   tasks.push(task);
 
+  localStorage.setItem("dailyTasks", JSON.stringify(tasks));
+
   newTask.value = "";
 
   console.log(tasks);
@@ -26,7 +28,25 @@ addButton.addEventListener("click", function () {
 function render() {
   vazifalarBox.innerHTML = "";
 
-  tasks.forEach(function (task, index) {
+  let total = tasks.length;
+
+  let completed = tasks.filter(function (task) {
+    return task.completed;
+  }).length;
+
+  let percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+  taskNumbers.textContent = `${completed}/${total}`;
+  percentageFigure.textContent = `${percentage}%`;
+  progressCircle.style.setProperty("--progress", `${percentage}%`);
+
+  let filteredTasks = tasks.filter(function (task) {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "completed") return task.completed;
+    if (currentFilter === "unfulfilled") return !task.completed;
+  });
+
+  filteredTasks.forEach(function (task, index) {
     let taskBox = document.createElement("div");
 
     let nameBox = document.createElement("div");
@@ -40,6 +60,15 @@ function render() {
     let deleteBtn = document.createElement("button");
 
     taskName.textContent = task.title;
+
+    taskBox.classList.add("task-box");
+    nameBox.classList.add("name-box");
+    taskButtons.classList.add("task-btn-box");
+    taskName.classList.add("task-name");
+
+    completedBtn.classList.add("completed-btn");
+    editBtn.classList.add("edit-btn");
+    deleteBtn.classList.add("delete-btn");
 
     point.classList.add("point");
     completedBtn.innerHTML = '<i class="ri-check-line"></i>';
@@ -57,13 +86,15 @@ function render() {
     taskButtons.append(deleteBtn);
 
     if (task.completed) {
-      point.classList.add("point-green");
+      point.classList.toggle("point-green");
     } else {
-      point.classList.add("point-yellow");
+      point.classList.toggle("point-yellow");
     }
 
     completedBtn.addEventListener("click", function () {
-      task.completed = true;
+      task.completed = !task.completed;
+
+      localStorage.setItem("dailyTasks", JSON.stringify(tasks));
       render();
       console.log(tasks);
     });
@@ -109,3 +140,31 @@ function render() {
     });
   });
 }
+
+// TASKS FILTER
+
+let filterButtons = document.querySelectorAll(".task-box-button");
+
+let currentFilter = "all";
+
+filterButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    currentFilter = button.textContent.toLowerCase();
+
+    filterButtons.forEach(function (btn) {
+      btn.classList.remove("task-box-active");
+    });
+
+    button.classList.add("task-box-active");
+
+    render();
+  });
+});
+
+// FIGURE
+
+let taskNumbers = document.querySelector(".task-numbers");
+let percentageFigure = document.querySelector(".percentage-figure");
+let progressCircle = document.querySelector(".tasks-progress-circle");
+
+render();

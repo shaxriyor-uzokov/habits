@@ -483,6 +483,12 @@ body {
   color: #565656;
 }
 
+@property --progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 .tasks-progress-circle {
   display: flex;
   align-items: center;
@@ -492,6 +498,14 @@ body {
   width: 80px;
   height: 80px;
   border-radius: 50%;
+
+  --progress: 0%;
+  background: conic-gradient(
+    #0040ae var(--progress, 0%),
+    #e7e9f0 var(--progress, 0%)
+  );
+
+  transition: --progress 0.8s ease;
 }
 
 .small-circle {
@@ -619,6 +633,12 @@ body {
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
   padding: 6px 10px;
   transition: 0.4s;
+}
+
+.task-box-button.task-box-active {
+  background: #6546e8;
+  color: #fff;
+  box-shadow: 0 3px 10px #6546e830;
 }
 
 .task-box-button:hover {
