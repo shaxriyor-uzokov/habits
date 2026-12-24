@@ -51,9 +51,13 @@ addButton.addEventListener("click", function () {
 function render() {
   vazifalarBox.innerHTML = "";
 
-  let total = tasks.length;
+  let dayTasks = tasks.filter(function (task) {
+    return task.date === selectedDate;
+  });
 
-  let completed = tasks.filter(function (task) {
+  let total = dayTasks.length;
+
+  let completed = dayTasks.filter(function (task) {
     return task.completed;
   }).length;
 
@@ -247,7 +251,56 @@ dayButton.addEventListener("click", function () {
 
       dateDropdown.classList.remove("show");
     });
+
+    updateWeeklyChart();
   }
 });
 
 render();
+
+// LINE CHART
+function getWeeklyData() {
+  let weeklyData = [];
+
+  for (let i = 6; i >= 0; i--) {
+    let date = new Date();
+    date.setDate(date.getDate() - i);
+
+    let dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+      2,
+      "0",
+    )}-${String(date.getDate()).padStart(2, "0")}`;
+
+    let dayTasks = tasks.filter(function (task) {
+      return task.date === dateKey;
+    });
+
+    let completed = dayTasks.filter(function (task) {
+      return task.completed;
+    }).length;
+
+    let percentage =
+      dayTasks.length === 0
+        ? null
+        : Math.round((completed / dayTasks.length) * 100);
+
+    weeklyData.push(percentage);
+  }
+
+  return weeklyData;
+}
+
+function updateWeeklyChart() {
+  let weeklyData = getWeeklyData();
+
+  let points = weeklyData.map(function (percentage, index) {
+    let x = 5 + index * 20;
+    let y = 58 - (percentage / 100) * 50;
+
+    return `${x},${y}`;
+  });
+
+  let chartLine = document.querySelector(".chart-line");
+
+  chartLine.setAttribute("points", points.join(" "));
+}
